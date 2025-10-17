@@ -1,0 +1,32 @@
+.
+├── Dockerfile.backend
+├── Dockerfile.frontend
+├── README.md
+├── backend_architecture.md
+├── database_schema.md
+├── demo_script.md
+├── docker-compose.yml
+├── frontend
+│   ├── index.html
+│   ├── package.json
+│   ├── src
+│   │   ├── App.jsx
+│   │   ├── assets
+│   │   ├── components
+│   │   ├── contexts
+│   │   ├── main.jsx
+│   │   ├── pages
+│   │   ├── services
+│   │   └── utils
+│   └── vite.config.js
+├── frontend_design.md
+├── legal_documents.md
+├── main.py
+├── outputs
+│   ├── workspace_output_1760667423_3891.txt
+│   └── workspace_output_1760667784_4474.txt
+├── project_summary.md
+├── requirements.txt
+└── todo.md
+
+10 directories, 20 files
