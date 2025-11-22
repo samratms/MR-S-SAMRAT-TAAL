@@ -1,2 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Registration | Music Distribution Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --danger: #e63946;
+            --warning: #fca311;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1d3557, #4361ee);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(rgba(29, 53, 87, 0.9), rgba(67, 97, 238, 0.9)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #6c757d;
+        }
+
+        .features {
+            margin: 30px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--success);
+        }
+
+        .feature-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            color: #adb5bd;
+            font-size: 14px;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--success);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-top: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #6c757d;
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                padding: 30px;
+            }
+            
+            .right-panel {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 20px;
+            }
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.invalid .error {
+            display: block;
+        }
+
+        .form-group.invalid input,
+        .form-group.invalid select,
+        .form-group.invalid textarea {
+            border-color: var(--danger);
+        }
+    </style>
 <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>MusicStream Pro</span>
+            </div>
+            <h1>Distribute Your Music Worldwide</h1>
+            <p class="subtitle">Join 100,000+ artists already sharing their music on 300+ platforms</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-globe"></i>
+                    <div class="feature-text">
+                        <h3>Global Distribution</h3>
+                        <p>Reach listeners on Spotify, Apple Music, Amazon, and 300+ platforms</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="feature-text">
+                        <h3>Real-time Analytics</h3>
+                        <p>Track your streams, downloads, and earnings from all platforms</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-wallet"></i>
+                    <div class="feature-text">
+                        <h3>Fast Payments</h3>
+                        <p>Get paid monthly with only 10% commission - artists keep 90%</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quote">
+                <p>"This platform helped me get my music on all major streaming services without a record deal. I'm now earning from over 200 platforms worldwide!"</p>
+                <p style="text-align: right; margin-top: 10px; font-weight: 600;">- Priya Sharma, Independent Artist</p>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <h1>Create Your Artist Account</h1>
+            <p class="subtitle">Start distributing your music in minutes</p>
+            
+            <form id="artistRegistrationForm">
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                            </div>
+                            <div class="error">Please enter your first name</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                            </div>
+                            <div class="error">Please enter your last name</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="error">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="error">Please enter a valid phone number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="artistName">Artist/Band Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-microphone"></i>
+                        <input type="text" id="artistName" name="artistName" placeholder="Enter your artist or band name" required>
+                    </div>
+                    <div class="error">Please enter your artist or band name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genre">Primary Genre</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-music"></i>
+                        <select id="genre" name="genre" required>
+                            <option value="">Select a genre</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="hip-hop">Hip Hop</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="indie">Indie</option>
+                            <option value="classical">Classical</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="folk">Folk</option>
+                            <option value="country">Country</option>
+                            <option value="rnb">R&B</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="error">Please select a genre</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="location" name="location" required>
+                            <option value="">Select your country</option>
+                            <option value="in">India</option>
+                            <option value="us">United States</option>
+                            <option value="uk">United Kingdom</option>
+                            <option value="ca">Canada</option>
+                            <option value="au">Australia</option>
+                            <option value="de">Germany</option>
+                            <option value="fr">France</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="error">Please select your location</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="error">Password must be at least 8 characters</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="error">Passwords do not match</div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a></label>
+                </div>
+                <div class="error">You must agree to the terms and conditions</div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">Subscribe to our newsletter for artist tips and platform updates</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Create Artist Account</button>
+                <button type="button" class="btn btn-outline">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+            </form>
+            
+            <div class="login-link">
+                Already have an account? <a href="#">Log in here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('artistRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('invalid');
+            });
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const artistName = document.getElementById('artistName').value;
+            const genre = document.getElementById('genre').value;
+            const location = document.getElementById('location').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            let isValid = true;
+            
+            // Validate fields
+            if (!firstName) {
+                document.querySelector('[for="firstName"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!lastName) {
+                document.querySelector('[for="lastName"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+                document.querySelector('[for="email"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!phone || !/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+                document.querySelector('[for="phone"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!artistName) {
+                document.querySelector('[for="artistName"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!genre) {
+                document.querySelector('[for="genre"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!location) {
+                document.querySelector('[for="location"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!password || password.length < 8) {
+                document.querySelector('[for="password"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (password !== confirmPassword) {
+                document.querySelector('[for="confirmPassword"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
+            if (!terms) {
+                document.querySelector('[for="terms"]').nextElementSibling.nextElementSibling.style.display = 'block';
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Form is valid, show success message
+                alert('Registration successful! Welcome to MusicStream Pro.');
+                // In a real application, you would send the data to your server here
+                // window.location.href = 'dashboard.html';
+            }
+        });
+        
+        // Real-time validation
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value) {
+                    this.parentElement.parentElement.classList.remove('invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
