@@ -7,10 +7,12 @@ The Music Distribution Platform is a comprehensive solution that enables artists
 ## Key Features Implemented
 
 ### 1. Multi-Platform Distribution
-- Integration with 300+ music streaming platforms
-- Automated distribution workflow
-- Real-time distribution status tracking
+- Integration with 300+ music streaming platforms worldwide
+- Automated distribution workflow with status tracking
 - Support for singles, EPs, and albums
+- Regional platform optimization (Asia, Africa, Middle East, Global)
+- Social media and short-form platform distribution (TikTok, Instagram, Facebook)
+- Download stores and niche marketplace distribution
 
 ### 2. User Management
 - Email/password registration and authentication
@@ -25,10 +27,19 @@ The Music Distribution Platform is a comprehensive solution that enables artists
 - Release scheduling capabilities
 
 ### 4. Royalty Management
-- Automated royalty tracking from all platforms
+- Automated royalty tracking from all 300+ platforms
 - 10% commission calculation for the platform
-- Earnings reporting dashboard
-- Periodic royalty calculations
+- Earnings reporting dashboard with detailed analytics
+- Periodic royalty calculations and automated payments
+- YouTube Content ID monetization tracking
+- Vevo video performance analytics
+
+### 5. Video Distribution & Protection
+- YouTube Content ID integration for copyright protection
+- Vevo video publishing for professional video distribution
+- Video monetization across multiple platforms
+- Content claim management and revenue optimization
+- HD video support (up to 4K) with global distribution
 
 ### 5. Payment Processing
 - UPI payment integration for Indian artists
@@ -86,12 +97,24 @@ The platform utilizes a normalized PostgreSQL database with the following core e
 
 ## Revenue Model
 
-The platform operates on a transparent commission-based model:
+The platform operates on a transparent commission-based model with updated pricing structure:
+
+### Subscription Plans:
+- **Single Release**: $19 per track (lifetime distribution)
+- **Album/EP**: $49 for up to 10 tracks (lifetime distribution)
+- **Annual Unlimited**: $199 per year (unlimited releases)
+- **Pro Unlimited**: $399 per year (unlimited + YouTube Content ID)
+
+### Additional Services:
+- **YouTube Content ID Protection**: +$200/year (included in Pro plan)
+- **Vevo Video Publishing**: +$150/year (add-on service)
+
+### Revenue Distribution:
 - Artists receive 90% of gross revenue from all sources
 - Platform retains 10% commission on all earnings
 - Commission calculated before tax deductions
-- Monthly payment processing with minimum thresholds
-- Support for multiple currencies (primarily INR)
+- Monthly payment processing with minimum thresholds ($10 USD / ₹750 INR)
+- Support for multiple currencies (primarily INR and USD)
 
 ## Security Measures
 

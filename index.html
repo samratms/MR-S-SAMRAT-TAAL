@@ -21,6 +21,8 @@
             --light: #f8f9fa;
             --danger: #e63946;
             --warning: #fca311;
+            --youtube: #FF0000;
+            --vevo: #FF6B35;
         }
 
         body {
@@ -32,9 +34,9 @@
             padding: 20px;
         }
 
-        .container {
+        .main-container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
             display: flex;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
             border-radius: 15px;
@@ -42,28 +44,31 @@
         }
 
         .left-panel {
-            flex: 1;
-            background: linear-gradient(rgba(29, 53, 87, 0.9), rgba(67, 97, 238, 0.9)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3') center/cover;
+            flex: 1.2;
+            background: linear-gradient(rgba(29, 53, 87, 0.95), rgba(67, 97, 238, 0.95)), url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3') center/cover;
             color: white;
-            padding: 50px 40px;
+            padding: 40px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            overflow-y: auto;
+            max-height: 90vh;
         }
 
         .right-panel {
             flex: 1;
             background: white;
-            padding: 50px 40px;
+            padding: 40px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            overflow-y: auto;
+            max-height: 90vh;
         }
 
         .logo {
             font-size: 28px;
             font-weight: 700;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
         }
@@ -80,18 +85,27 @@
 
         .subtitle {
             font-size: 18px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             color: #6c757d;
         }
 
         .features {
-            margin: 30px 0;
+            margin: 20px 0;
         }
 
         .feature {
             display: flex;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
         }
 
         .feature i {
@@ -110,13 +124,157 @@
             font-size: 14px;
         }
 
+        .pricing-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-title i {
+            margin-right: 10px;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .price-card h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--success);
+        }
+
+        .price-card .price {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .price-card .period {
+            font-size: 14px;
+            color: #adb5bd;
+        }
+
+        .platforms-section {
+            margin: 30px 0;
+        }
+
+        .platforms-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+        }
+
+        .platforms-title i {
+            margin-right: 10px;
+        }
+
+        .platform-categories {
+            margin-top: 15px;
+        }
+
+        .platform-category {
+            margin-bottom: 20px;
+        }
+
+        .platform-category h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--warning);
+        }
+
+        .platforms-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .platform-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .youtube-section, .vevo-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            border-left: 4px solid var(--youtube);
+        }
+
+        .vevo-section {
+            border-left-color: var(--vevo);
+        }
+
+        .youtube-title, .vevo-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .youtube-title i {
+            color: var(--youtube);
+            margin-right: 10px;
+        }
+
+        .vevo-title i {
+            color: var(--vevo);
+            margin-right: 10px;
+        }
+
+        .youtube-features, .vevo-features {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .youtube-features li, .vevo-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .youtube-features li:before, .vevo-features li:before {
+            content: "✓";
+            color: var(--success);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
         .quote {
             font-style: italic;
-            margin-top: 30px;
-            padding: 20px;
+            margin-top: 20px;
+            padding: 15px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             border-left: 4px solid var(--success);
+            font-size: 14px;
         }
 
         .form-group {
@@ -227,8 +385,13 @@
         }
 
         @media (max-width: 992px) {
-            .container {
+            .main-container {
                 flex-direction: column;
+                max-height: none;
+            }
+            
+            .left-panel, .right-panel {
+                max-height: none;
             }
             
             .left-panel {
@@ -237,6 +400,10 @@
             
             .right-panel {
                 padding: 30px;
+            }
+
+            .price-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -271,25 +438,217 @@
         .form-group.invalid textarea {
             border-color: var(--danger);
         }
+
+        .service-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .service-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .service-badge i {
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .platform-count {
+            background: var(--success);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
     </style>
 <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
 </head>
 <body>
-    <div class="container">
+    <div class="main-container">
         <div class="left-panel">
             <div class="logo">
                 <i class="fas fa-music"></i>
                 <span>MusicStream Pro</span>
             </div>
-            <h1>Distribute Your Music Worldwide</h1>
-            <p class="subtitle">Join 100,000+ artists already sharing their music on 300+ platforms</p>
+            <h1>Distribute Your Music & Videos Worldwide</h1>
+            <p class="subtitle">Join 100,000+ artists already sharing their content on 300+ platforms</p>
+            
+            <div class="pricing-section">
+                <div class="pricing-title">
+                    <i class="fas fa-tag"></i>
+                    <span>Updated Pricing Plans</span>
+                </div>
+                <div class="price-grid">
+                    <div class="price-card">
+                        <h4>Single Release</h4>
+                        <div class="price">$19</div>
+                        <div class="period">per track</div>
+                        <small>Lifetime distribution</small>
+                    </div>
+                    <div class="price-card">
+                        <h4>Album/EP</h4>
+                        <div class="price">$49</div>
+                        <div class="period">up to 10 tracks</div>
+                        <small>Lifetime distribution</small>
+                    </div>
+                    <div class="price-card">
+                        <h4>Annual Unlimited</h4>
+                        <div class="price">$199</div>
+                        <div class="period">per year</div>
+                        <small>Unlimited releases</small>
+                    </div>
+                    <div class="price-card">
+                        <h4>Pro Unlimited</h4>
+                        <div class="price">$399</div>
+                        <div class="period">per year</div>
+                        <small> + YouTube Content ID</small>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 14px;">
+                    <strong>Commission:</strong> Artists keep 90% of all earnings<br>
+                    <strong>Payments:</strong> Monthly payouts via Bank Transfer, UPI, PayPal<br>
+                    <strong>Minimum Payout:</strong> $10 USD / ₹750 INR
+                </p>
+            </div>
+            
+            <div class="platforms-section">
+                <div class="platforms-title">
+                    <i class="fas fa-globe"></i>
+                    <span>300+ Music Platforms</span>
+                    <span class="platform-count">300+</span>
+                </div>
+                
+                <div class="platform-categories">
+                    <div class="platform-category">
+                        <h4>Major Streaming Services</h4>
+                        <div class="platforms-list">
+                            <span class="platform-tag">Spotify</span>
+                            <span class="platform-tag">Apple Music</span>
+                            <span class="platform-tag">Amazon Music</span>
+                            <span class="platform-tag">YouTube Music</span>
+                            <span class="platform-tag">Pandora</span>
+                            <span class="platform-tag">Deezer</span>
+                            <span class="platform-tag">Tidal</span>
+                            <span class="platform-tag">SoundCloud</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-category">
+                        <h4>Regional Platforms</h4>
+                        <div class="platforms-list">
+                            <span class="platform-tag">Gaana</span>
+                            <span class="platform-tag">JioSaavn</span>
+                            <span class="platform-tag">Wynk Music</span>
+                            <span class="platform-tag">Hungama</span>
+                            <span class="platform-tag">Boomplay</span>
+                            <span class="platform-tag">Anghami</span>
+                            <span class="platform-tag">QQ Music</span>
+                            <span class="platform-tag">NetEase Cloud</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-category">
+                        <h4>Social & Short-form</h4>
+                        <div class="platforms-list">
+                            <span class="platform-tag">TikTok</span>
+                            <span class="platform-tag">Instagram</span>
+                            <span class="platform-tag">Facebook</span>
+                            <span class="platform-tag">Snapchat</span>
+                            <span class="platform-tag">Triller</span>
+                            <span class="platform-tag">Likee</span>
+                            <span class="platform-tag">Resso</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-category">
+                        <h4>Download & Others</h4>
+                        <div class="platforms-list">
+                            <span class="platform-tag">iTunes Store</span>
+                            <span class="platform-tag">Beatport</span>
+                            <span class="platform-tag">Bandcamp</span>
+                            <span class="platform-tag">Shazam</span>
+                            <span class="platform-tag">AllMusic</span>
+                            <span class="platform-tag">Last.fm</span>
+                            <span class="platform-tag">And 280+ more...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="youtube-section">
+                <div class="youtube-title">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube Content ID Protection</span>
+                </div>
+                <ul class="youtube-features">
+                    <li>Automatic copyright detection and monetization</li>
+                    <li>Earn revenue from user-generated content</li>
+                    <li>Claim and monetize covers and remixes</li>
+                    <li>Real-time content protection</li>
+                    <li>Detailed YouTube analytics dashboard</li>
+                    <li>White-label YouTube Official Artist Channel</li>
+                </ul>
+                <div class="service-badges">
+                    <span class="service-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        Content Protection
+                    </span>
+                    <span class="service-badge">
+                        <i class="fas fa-dollar-sign"></i>
+                        Additional Revenue
+                    </span>
+                    <span class="service-badge">
+                        <i class="fas fa-chart-line"></i>
+                        Analytics
+                    </span>
+                </div>
+            </div>
+            
+            <div class="vevo-section">
+                <div class="vevo-title">
+                    <i class="fas fa-video"></i>
+                    <span>Vevo Video Publishing</span>
+                </div>
+                <ul class="vevo-features">
+                    <li>Publish music videos on Vevo platform</li>
+                    <li>Reach millions through YouTube Vevo channel</li>
+                    <li>Professional video monetization</li>
+                    <li>Global video distribution network</li>
+                    <li>Vevo Artist Profile management</li>
+                    <li>Performance analytics for videos</li>
+                </ul>
+                <div class="service-badges">
+                    <span class="service-badge">
+                        <i class="fas fa-tv"></i>
+                        HD Video Support
+                    </span>
+                    <span class="service-badge">
+                        <i class="fas fa-globe-americas"></i>
+                        Global Reach
+                    </span>
+                    <span class="service-badge">
+                        <i class="fas fa-users"></i>
+                        Vevo Audience
+                    </span>
+                </div>
+            </div>
             
             <div class="features">
                 <div class="feature">
                     <i class="fas fa-globe"></i>
                     <div class="feature-text">
                         <h3>Global Distribution</h3>
-                        <p>Reach listeners on Spotify, Apple Music, Amazon, and 300+ platforms</p>
+                        <p>Reach listeners on 300+ platforms worldwide</p>
                     </div>
                 </div>
                 
@@ -297,7 +656,7 @@
                     <i class="fas fa-chart-line"></i>
                     <div class="feature-text">
                         <h3>Real-time Analytics</h3>
-                        <p>Track your streams, downloads, and earnings from all platforms</p>
+                        <p>Track streams, downloads, and earnings from all platforms</p>
                     </div>
                 </div>
                 
@@ -305,20 +664,28 @@
                     <i class="fas fa-wallet"></i>
                     <div class="feature-text">
                         <h3>Fast Payments</h3>
-                        <p>Get paid monthly with only 10% commission - artists keep 90%</p>
+                        <p>Monthly payouts with only 10% commission</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <i class="fab fa-youtube"></i>
+                    <div class="feature-text">
+                        <h3>YouTube Content ID</h3>
+                        <p>Protect and monetize your content on YouTube</p>
                     </div>
                 </div>
             </div>
             
             <div class="quote">
-                <p>"This platform helped me get my music on all major streaming services without a record deal. I'm now earning from over 200 platforms worldwide!"</p>
+                <p>"MusicStream Pro helped me distribute my music to over 300 platforms and protected my content with YouTube Content ID. I'm now earning 4x more than before!"</p>
                 <p style="text-align: right; margin-top: 10px; font-weight: 600;">- Priya Sharma, Independent Artist</p>
             </div>
         </div>
         
         <div class="right-panel">
             <h1>Create Your Artist Account</h1>
-            <p class="subtitle">Start distributing your music in minutes</p>
+            <p class="subtitle">Start distributing your music & videos in minutes</p>
             
             <form id="artistRegistrationForm">
                 <div class="row">
@@ -413,6 +780,21 @@
                 </div>
                 
                 <div class="form-group">
+                    <label for="plan">Select Plan</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-crown"></i>
+                        <select id="plan" name="plan" required>
+                            <option value="">Choose your plan</option>
+                            <option value="single">Single Release - $19</option>
+                            <option value="album">Album/EP - $49</option>
+                            <option value="annual">Annual Unlimited - $199</option>
+                            <option value="pro">Pro Unlimited - $399 (incl. YouTube Content ID)</option>
+                        </select>
+                    </div>
+                    <div class="error">Please select a plan</div>
+                </div>
+                
+                <div class="form-group">
                     <label for="password">Password</label>
                     <div class="input-with-icon">
                         <i class="fas fa-lock"></i>
@@ -428,6 +810,16 @@
                         <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
                     </div>
                     <div class="error">Passwords do not match</div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="youtube-content-id" name="youtubeContentId">
+                    <label for="youtube-content-id">Enable YouTube Content ID Protection (+$200/year)</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="vevo-publishing" name="vevoPublishing">
+                    <label for="vevo-publishing">Enable Vevo Video Publishing (+$150/year)</label>
                 </div>
                 
                 <div class="checkbox-group">
@@ -470,8 +862,11 @@
             const artistName = document.getElementById('artistName').value;
             const genre = document.getElementById('genre').value;
             const location = document.getElementById('location').value;
+            const plan = document.getElementById('plan').value;
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
+            const youtubeContentId = document.getElementById('youtube-content-id').checked;
+            const vevoPublishing = document.getElementById('vevo-publishing').checked;
             const terms = document.getElementById('terms').checked;
             
             let isValid = true;
@@ -512,6 +907,11 @@
                 isValid = false;
             }
             
+            if (!plan) {
+                document.querySelector('[for="plan"]').parentElement.classList.add('invalid');
+                isValid = false;
+            }
+            
             if (!password || password.length < 8) {
                 document.querySelector('[for="password"]').parentElement.classList.add('invalid');
                 isValid = false;
@@ -528,8 +928,36 @@
             }
             
             if (isValid) {
-                // Form is valid, show success message
-                alert('Registration successful! Welcome to MusicStream Pro.');
+                // Calculate total price
+                let basePrice = 0;
+                switch(plan) {
+                    case 'single': basePrice = 19; break;
+                    case 'album': basePrice = 49; break;
+                    case 'annual': basePrice = 199; break;
+                    case 'pro': basePrice = 399; break;
+                }
+                
+                let totalPrice = basePrice;
+                if (youtubeContentId && plan !== 'pro') {
+                    totalPrice += 200;
+                }
+                if (vevoPublishing) {
+                    totalPrice += 150;
+                }
+                
+                const message = `
+                    Registration successful! 
+                    
+                    Selected Plan: ${plan}
+                    YouTube Content ID: ${youtubeContentId ? 'Yes' : 'No'}
+                    Vevo Publishing: ${vevoPublishing ? 'Yes' : 'No'}
+                    
+                    Total Price: $${totalPrice}
+                    
+                    Welcome to MusicStream Pro!
+                `;
+                
+                alert(message);
                 // In a real application, you would send the data to your server here
                 // window.location.href = 'dashboard.html';
             }
@@ -542,6 +970,19 @@
                     this.parentElement.parentElement.classList.remove('invalid');
                 }
             });
+        });
+        
+        // Update YouTube Content ID based on plan selection
+        document.getElementById('plan').addEventListener('change', function() {
+            const youtubeCheckbox = document.getElementById('youtube-content-id');
+            if (this.value === 'pro') {
+                youtubeCheckbox.checked = true;
+                youtubeCheckbox.disabled = true;
+                document.querySelector('label[for="youtube-content-id"]').textContent = 'Enable YouTube Content ID (Included in Pro Plan)';
+            } else {
+                youtubeCheckbox.disabled = false;
+                document.querySelector('label[for="youtube-content-id"]').textContent = 'Enable YouTube Content ID Protection (+$200/year)';
+            }
         });
     </script>
 </body>
